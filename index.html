@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <meta name="description" content="SpeakSmart is a voice-first viva practice prototype for students explaining their own projects.">
+  <title>SpeakSmart | Viva practice</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="SpeakSmart home">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>SpeakSmart</span>
+    </a>
+    <div class="topbar-right">
+      <span class="prototype-label">Working prototype · No AI API</span>
+      <label class="language-control" for="recognition-language">
+        <span>Speech language</span>
+        <select id="recognition-language">
+          <option value="en-IN">English (India) · en-IN</option>
+          <option value="en-US">English (US) · en-US comparison</option>
+          <option value="te-IN">Telugu (India) · te-IN</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" id="top">
+      <div>
+        <p class="eyebrow">INCLUSIVE EDUCATION · VOICE-FIRST PRACTICE</p>
+        <h1>Explain your project.<br><span>Own your viva.</span></h1>
+        <p class="hero-copy">Practise explaining a project you actually built. Speak, review what was recognised, confirm your technology stack, and work through project-based viva questions.</p>
+      </div>
+      <aside class="hero-note">
+        <span class="note-icon" aria-hidden="true">◉</span>
+        <strong>Your voice starts the practice.</strong>
+        <span>Transcript editing is always available. You decide what information is correct.</span>
+      </aside>
+    </section>
+
+    <div class="disclosure" role="note">
+      <strong>Prototype limitations:</strong> Speech recognition depends on browser, device, language and network. Some browsers may process recognition audio remotely. This prototype does not claim offline recognition, guaranteed Telugu-English mixing, AI understanding or technical fact-checking.
+    </div>
+
+    <nav class="progress-nav" aria-label="Practice steps">
+      <div class="step-indicator active" data-step-indicator="1"><span>1</span><b>Project</b></div>
+      <div class="progress-line"></div>
+      <div class="step-indicator" data-step-indicator="2"><span>2</span><b>Viva</b></div>
+      <div class="progress-line"></div>
+      <div class="step-indicator" data-step-indicator="3"><span>3</span><b>Review</b></div>
+    </nav>
+
+    <section class="panel" id="project-panel" aria-labelledby="project-heading">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">STEP 01 · PROJECT INTAKE</p>
+          <h2 id="project-heading">Tell us about your project</h2>
+          <p class="muted">Answer five short prompts, usually one or two sentences each. Use push-to-talk for each answer, then edit the transcript before confirming.</p>
+        </div>
+        <span class="step-pill">Project profile</span>
+      </div>
+
+      <div class="field-group">
+        <label for="project-name">Project name</label>
+        <input id="project-name" type="text" maxlength="80" placeholder="Example: SpeakSmart" autocomplete="off">
+      </div>
+
+      <div class="guided-intake-intro">
+        <strong>One prompt at a time. Short answers are easier to review.</strong>
+        <span>Choose Start, speak naturally, then press Stop. If the browser ends early, your final transcript is kept and you can continue with another short recording.</span>
+      </div>
+      <div class="field-group guided-field">
+        <div class="label-row">
+          <label for="project-problem">What problem does your project solve?</label>
+          <span class="field-hint">Voice or text · editable</span>
+        </div>
+        <textarea id="project-problem" class="guided-answer" data-profile-field="problem" rows="2" maxlength="900" placeholder="Describe the problem in one or two sentences."></textarea>
+        <div class="speech-controls">
+          <button class="button button-primary" id="problem-start" type="button"><span aria-hidden="true">🎙</span> Start</button>
+          <button class="button button-stop" id="problem-stop" type="button" disabled>Stop</button>
+          <span class="speech-status" id="problem-status" aria-live="polite">Ready.</span>
+        </div>
+        <p class="interim-text" id="problem-interim" aria-live="polite"></p>
+      </div>
+      <div class="field-group guided-field">
+        <div class="label-row">
+          <label for="project-users">Who will use your project?</label>
+          <span class="field-hint">Voice or text · editable</span>
+        </div>
+        <textarea id="project-users" class="guided-answer" data-profile-field="users" rows="2" maxlength="900" placeholder="Describe the students or other people it is designed for."></textarea>
+        <div class="speech-controls">
+          <button class="button button-primary" id="users-start" type="button"><span aria-hidden="true">🎙</span> Start</button>
+          <button class="button button-stop" id="users-stop" type="button" disabled>Stop</button>
+          <span class="speech-status" id="users-status" aria-live="polite">Ready.</span>
+        </div>
+        <p class="interim-text" id="users-interim" aria-live="polite"></p>
+      </div>
+      <div class="field-group guided-field">
+        <div class="label-row">
+          <label for="project-technologies">Which technologies did you use?</label>
+          <span class="field-hint">Voice or text · editable</span>
+        </div>
+        <textarea id="project-technologies" class="guided-answer" data-profile-field="technologies" rows="2" maxlength="900" placeholder="Name your programming languages, frameworks, databases and tools. You can also add missing terms below."></textarea>
+        <div class="speech-controls">
+          <button class="button button-primary" id="technologies-start" type="button"><span aria-hidden="true">🎙</span> Start</button>
+          <button class="button button-stop" id="technologies-stop" type="button" disabled>Stop</button>
+          <span class="speech-status" id="technologies-status" aria-live="polite">Ready.</span>
+        </div>
+        <p class="interim-text" id="technologies-interim" aria-live="polite"></p>
+      </div>
+      <div class="field-group guided-field">
+        <div class="label-row">
+          <label for="project-workflow">How does your project work?</label>
+          <span class="field-hint">Voice or text · editable</span>
+        </div>
+        <textarea id="project-workflow" class="guided-answer" data-profile-field="workflow" rows="2" maxlength="900" placeholder="Explain the main steps: what goes in, what happens, and what comes out."></textarea>
+        <div class="speech-controls">
+          <button class="button button-primary" id="workflow-start" type="button"><span aria-hidden="true">🎙</span> Start</button>
+          <button class="button button-stop" id="workflow-stop" type="button" disabled>Stop</button>
+          <span class="speech-status" id="workflow-status" aria-live="polite">Ready.</span>
+        </div>
+        <p class="interim-text" id="workflow-interim" aria-live="polite"></p>
+      </div>
+      <div class="field-group guided-field">
+        <div class="label-row">
+          <label for="project-contribution">What did you personally build?</label>
+          <span class="field-hint">Voice or text · editable</span>
+        </div>
+        <textarea id="project-contribution" class="guided-answer" data-profile-field="contribution" rows="2" maxlength="900" placeholder="Describe the features, screens or technical work you personally completed."></textarea>
+        <div class="speech-controls">
+          <button class="button button-primary" id="contribution-start" type="button"><span aria-hidden="true">🎙</span> Start</button>
+          <button class="button button-stop" id="contribution-stop" type="button" disabled>Stop</button>
+          <span class="speech-status" id="contribution-status" aria-live="polite">Ready.</span>
+        </div>
+        <p class="interim-text" id="contribution-interim" aria-live="polite"></p>
+      </div>
+      <textarea id="project-description" class="visually-hidden" tabindex="-1" aria-hidden="true"></textarea>
+      <div class="term-section">
+        <div class="label-row term-title-row">
+          <div>
+            <h3>Technology terms</h3>
+            <p class="muted small">Detected terms are suggestions, not facts. Confirm only the technologies you actually used.</p>
+          </div>
+          <button class="button button-secondary button-small" id="detect-terms" type="button">Find technology terms</button>
+        </div>
+        <div id="term-list" class="term-list" aria-live="polite">
+          <p class="empty-hint">Answer the technology prompt, then choose “Find technology terms”. You can also add a missing term manually.</p>
+        </div>
+        <div class="add-term-row">
+          <label class="visually-hidden" for="custom-term">Add a technology term</label>
+          <input id="custom-term" type="text" maxlength="50" placeholder="Add a missing term, e.g. React">
+          <button class="button button-secondary" id="add-term" type="button">Add term</button>
+        </div>
+        <p class="microcopy">Technology names missed by speech recognition can be added here. Questions use only terms you confirm.</p>
+      </div>
+
+      <div class="panel-actions">
+        <span class="muted small" id="project-validation" aria-live="polite">Add a project name and description to continue.</span>
+        <button class="button button-primary button-large" id="confirm-project" type="button">Confirm project details <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="viva-panel" aria-labelledby="viva-heading">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">STEP 02 · VIVA PRACTICE</p>
+          <h2 id="viva-heading">Practise explaining your work</h2>
+          <p class="muted" id="viva-project-summary"></p>
+        </div>
+        <span class="step-pill" id="question-counter">Question 1</span>
+      </div>
+      <div class="question-progress" aria-label="Question progress"><div id="question-progress-fill"></div></div>
+      <article class="question-card">
+        <div class="question-label"><span class="question-dot"></span> YOUR QUESTION</div>
+        <h3 id="question-text">Your project question will appear here.</h3>
+        <div class="question-actions">
+          <button class="button button-secondary" id="read-question" type="button">▶ Read question aloud</button>
+          <span class="muted small" id="speech-synthesis-status" aria-live="polite">Question text is always shown.</span>
+        </div>
+      </article>
+
+      <div class="field-group answer-group">
+        <div class="label-row">
+          <label for="answer-text">Your answer</label>
+          <span class="field-hint">Aim for 1–2 sentences</span>
+        </div>
+        <textarea id="answer-text" rows="5" maxlength="3000" placeholder="Press Start speaking and answer in your own words. You can edit the transcript before submitting."></textarea>
+        <div class="speech-controls">
+          <button class="button button-primary" id="answer-start" type="button"><span aria-hidden="true">🎙</span> Start answer</button>
+          <button class="button button-stop" id="answer-stop" type="button" disabled>Stop</button>
+          <span class="speech-status" id="answer-speech-status" aria-live="polite">Ready for your answer.</span>
+        </div>
+        <p class="interim-text" id="answer-interim" aria-live="polite"></p>
+      </div>
+
+      <div class="feedback-disclosure"><strong>How feedback works:</strong> It checks for selected concepts and simple answer-structure signals such as purpose, example, personal contribution and result. It does not verify technical correctness or understand the full meaning of your answer.</div>
+      <div class="panel-actions viva-actions">
+        <span class="muted small" id="answer-validation" aria-live="polite">Review your transcript before getting feedback.</span>
+        <button class="button button-primary button-large" id="submit-answer" type="button">Review my answer <span aria-hidden="true">→</span></button>
+      </div>
+
+      <section class="feedback-card hidden" id="feedback-card" aria-labelledby="feedback-heading" aria-live="polite">
+        <div class="feedback-heading-row">
+          <div>
+            <p class="eyebrow">PRACTICE FEEDBACK</p>
+            <h3 id="feedback-heading">Answer review</h3>
+          </div>
+          <span class="feedback-label">Practice aid · Not a correctness score</span>
+        </div>
+        <div class="feedback-columns">
+          <div>
+            <h4>Signals found</h4>
+            <ul id="signals-found" class="feedback-list"></ul>
+          </div>
+          <div>
+            <h4>Possible details to add</h4>
+            <ul id="signals-missing" class="feedback-list"></ul>
+          </div>
+        </div>
+        <p class="feedback-coach" id="feedback-coach"></p>
+        <div class="feedback-actions">
+          <button class="button button-secondary" id="retry-answer" type="button">↻ Try this question again</button>
+          <button class="button button-primary" id="next-question" type="button">Next question →</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel hidden" id="summary-panel" aria-labelledby="summary-heading">
+      <div class="summary-icon" aria-hidden="true">✓</div>
+      <p class="eyebrow">SESSION COMPLETE</p>
+      <h2 id="summary-heading">You completed this practice session.</h2>
+      <p class="muted" id="summary-copy"></p>
+      <div class="summary-stats" id="summary-stats"></div>
+      <div class="summary-note">This summary reflects completed practice questions, not a validated measure of viva ability or technical knowledge.</div>
+      <div class="panel-actions">
+        <button class="button button-secondary" id="restart-session" type="button">Practise this project again</button>
+        <button class="button button-primary" id="new-project" type="button">Start a new project</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>SpeakSmart · Student-led viva practice</span>
+      <span>No account · No paid AI API · No raw-audio recording by this app</span>
+    </footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
